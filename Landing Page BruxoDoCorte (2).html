@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BruxoDoCorte | Agendamento</title>
+  <style>
+      body { font-family: 'Segoe UI', sans-serif; background-color: #0a0a12; color: #e0e0e0; margin: 0; text-align: center; }
+      header { padding: 40px 20px; background: #111; border-bottom: 3px solid #3498db; }
+      
+      .logo { 
+          width: 180px; 
+          margin-bottom: 15px; 
+          border-radius: 50%; 
+          border: 3px solid #3498db;
+          filter: grayscale(100%) brightness(1.2); 
+          transition: 0.3s;
+      }
+      
+      .container { max-width: 600px; margin: 30px auto; padding: 20px; background: #1a1a2e; border-radius: 10px; }
+      select, button, input { width: 100%; padding: 15px; margin: 10px 0; border-radius: 5px; border: none; font-size: 16px; }
+      select, input { background: #252545; color: white; }
+      button { background-color: #3498db; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+      button:hover { background-color: #2980b9; }
+  </style>
+</head>
+<body>
+  <header>
+      <img src="https://i.postimg.cc/XX9hGGqk/Whats-App-Image-2026-07-24-at-15-14-06.jpg" alt="Logo Bruxo" class="logo">
+      <h1>BruxoDoCorte</h1>
+  </header>
+
+  <div class="container">
+      <h2>Agende seu Horário</h2>
+      <form id="agendamentoForm">
+          <label>Selecione o Serviço:</label>
+          <select id="servico" required>
+              <option value="Corte Degradê">Corte Degradê - R$ 40,00</option>
+              <option value="Barba Terapia">Barba - R$ 30,00</option>
+              <option value="Corte + Barba">Corte + Barba - R$ 75,00</option>
+              <option value="Corte + Sombrancelha">Corte + Sombrancelha - R$ 45,00</option>
+              <option value="Pigmentação">Pigmentação - R$ 40,00</option>
+          </select>
+
+          <label>Data:</label>
+          <input type="date" id="data" required>
+
+          <label>Horário:</label>
+          <select id="horario" required>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+          </select>
+          
+          <button type="button" onclick="enviarWhatsApp()">Confirmar via WhatsApp</button>
+          <button type="button" onclick="adicionarGoogleCalendar()">Adicionar ao Google Calendar</button>
+      </form>
+  </div>
+
+  <script>
+      function enviarWhatsApp() {
+          const servico = document.getElementById('servico').value;
+          const data = document.getElementById('data').value;
+          const horario = document.getElementById('horario').value;
+          const numeroWhatsApp = "5562994391996";
+          const mensagem = `Olá! Gostaria de agendar um horário na BruxoDoCorte para: ${servico} no dia ${data} às ${horario}.`;
+          const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+          window.open(url, '_blank');
+      }
+
+      function adicionarGoogleCalendar() {
+          const servico = document.getElementById('servico').value;
+          const data = document.getElementById('data').value;
+          const horario = document.getElementById('horario').value;
+          const dataFormatada = data.replace(/-/g, '') + 'T' + horario.replace(':', '') + '00Z'; // Formato YYYYMMDDTHHMMSSZ
+          const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(servico)}&dates=${dataFormatada}/${dataFormatada}&details=${encodeURIComponent('Agendamento na BruxoDoCorte')}&location=Seu_Endereço`;
+          window.open(url, '_blank');
+      }
+  </script>
+</body>
+</html>
